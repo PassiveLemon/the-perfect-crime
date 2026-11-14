@@ -1,9 +1,4 @@
-// All of the game items
-
-typedef struct Item {
-  char name[32];
-  int roll; // Whether to check against roll or stats
-} Item;
+#include "items.h"
 
 // Global item list, the id is the index
 Item items[] = {
