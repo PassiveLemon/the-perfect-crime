@@ -21,7 +21,7 @@ void getOptions(Scene scene) {
     Option option = scene.options[i];
     if (strcmp(option.title, "") == 0) break;
     if (option.direction != game.direction) continue;
-    if (option.normal == hasItem(option.item) == 1) continue;
+    if ((strcmp(option.item, "") != 0) && (hasItem(option.item) == 1)) continue;
     printf("%d: %s\n", i, option.title);
   }
   chooseOption(scene);
@@ -34,9 +34,7 @@ void getScene(char id[]) {
     if (strcmp(scene.id, id) != 0) continue;
     printf("\n%s\n\n", scene.title);
     getOptions(scene);
-    return;
   }
-  printf("Invalid scene '%s'", id);
   return;
 }
 

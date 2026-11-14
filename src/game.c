@@ -35,19 +35,21 @@ void genItems() {
     Item item = genItem(len);
     if (hasItem(item.id) == 0) continue;
     player.items[i] = item;
-    printf("%d: %s\n", i, item.name);
+    printf("%s\n", item.name);
     i++;
   }
   return;
 }
 
 void genStats() {
-  printf("\nYour stats:\n");
   for (int i = 0; i < 3; i++) {
     int stat = rd(3);
     player.stats[i] = stat;
-    printf("%d\n", stat);
   }
+  printf("\nYour stats:\n");
+  printf("Stength: %d\n", player.stats[0]);
+  printf("Intelligence: %d\n", player.stats[1]);
+  printf("Dexterity: %d\n", player.stats[2]);
   return;
 }
 
