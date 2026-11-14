@@ -1,10 +1,14 @@
+#include "items.h"
+
 typedef struct Game {
-  int forwards; // Whether entering or exiting
-  int scene; // Player's current scene
+  int direction; // Whether entering or exiting
+  char scene[16]; // Player's current scene
 } Game;
 
 typedef struct Player {
   int stats[3]; // Stats: strength, intelligence, dexterity
-  int items[3];
+  Item items[3];
 } Player;
+
+extern Game game;
 
