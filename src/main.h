@@ -1,8 +1,10 @@
-#include "items.h"
+#include "game.h"
+#include "scene.h"
 
 typedef struct Game {
   int direction; // Whether entering or exiting
-  char scene[16]; // Player's current scene
+  char scene[16]; // Player's current scene (id)
+  unsigned int seed;
 } Game;
 
 typedef struct Player {
@@ -11,4 +13,5 @@ typedef struct Player {
 } Player;
 
 extern Game game;
+extern Player player;
 

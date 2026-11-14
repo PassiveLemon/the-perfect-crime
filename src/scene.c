@@ -3,7 +3,6 @@
 #include <unistd.h>
 
 #include "main.h"
-#include "scene.h"
 
 void chooseOption(Scene scene) {
   printf("Choose your next move: ");
@@ -20,8 +19,9 @@ void chooseOption(Scene scene) {
 void getOptions(Scene scene) {
   for (int i = 0; i < 8; i++) {
     Option option = scene.options[i];
-    if (strcmp(option.title, "") == 0) continue;
-    if (option.forwards != game.direction) continue;
+    if (strcmp(option.title, "") == 0) break;
+    if (option.direction != game.direction) continue;
+    if (option.normal == hasItem(option.item) == 1) continue;
     printf("%d: %s\n", i, option.title);
   }
   chooseOption(scene);
@@ -31,13 +31,13 @@ void getOptions(Scene scene) {
 void getScene(char id[]) {
   for (int i = 0; i < 8; i++) {
     Scene scene = scenes[i];
-    if (strcmp(scene.id, id) == 0) {
-      printf("\n%s\n\n", scene.title);
-      getOptions(scene);
-      return;
-    }
+    if (strcmp(scene.id, id) != 0) continue;
+    printf("\n%s\n\n", scene.title);
+    getOptions(scene);
+    return;
   }
   printf("Invalid scene '%s'", id);
+  return;
 }
 
 void stage() {

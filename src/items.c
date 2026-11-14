@@ -1,4 +1,4 @@
-#include "items.h"
+#include "game.h"
 
 Item items[] = {
   { "screw", "Screwdriver", 1 },

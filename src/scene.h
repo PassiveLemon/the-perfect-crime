@@ -1,5 +1,5 @@
 typedef struct Option {
-  int forwards; // Whether the option shows on enter or exit
+  int direction; // Whether the option shows on enter or exit
   int normal; // Whether the option is a normal scene type or unlocked by an item
   char item[32]; // Item (id) that unlocks the option
   char title[32]; // Displayed title of the option

@@ -4,3 +4,7 @@ typedef struct Item {
   int roll; // Whether to check against roll or stats
 } Item;
 
+extern Item items[];
+extern int hasItem(char id[32]);
+extern void generate();
+
