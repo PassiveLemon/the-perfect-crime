@@ -1,5 +1,7 @@
 #include "scene.h"
 
+int SCENECOUNT = 8;
+
 Scene scenes[] = {
   { 
     "perimeter",
@@ -23,10 +25,10 @@ Scene scenes[] = {
   {
     "sewer",
     "Sewer",
-    "You enter the sewers. It is dark, damp, and smelly. In the faint lighting through the grate, you can see PLACEHOLDER",
+    "It is dark, damp, and smelly. In the faint lighting through the grate, you can see PLACEHOLDER",
     {
       { 0, "screw", "Bathroom", "bathroom",
-        "Using your screwdriver, you slowly and quietly unscrew the vent, somehow from inside the vent! Anyways... PLACEHOLDER",
+        "DIALOGUE",
       },
       { 0, "", "Janitors closet", "closet",
         "DIALOGUE",

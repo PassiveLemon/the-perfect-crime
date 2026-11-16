@@ -1,8 +1,7 @@
-#include "game.h"
 #include "scene.h"
 
 typedef struct Game {
-  int direction; // Whether entering or exiting
+  int direction; // Whether entering (0) or exiting (1)
   char scene[16]; // Player's current scene (id)
   unsigned int seed;
 } Game;

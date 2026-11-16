@@ -12,7 +12,7 @@ int main() {
   scanf("begin");
   printf("\nPLACEHOLDER\n");
   game.seed = time(0);
-  generate();
+  initialize();
   stage();
   printf("You managed to escape with the diamond PLACEHOLDER");
   return 0;
