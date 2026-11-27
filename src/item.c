@@ -3,9 +3,22 @@
 #include <string.h>
 
 #include "main.h"
+#include "item.h"
 
 int rd(int range) {
   return (rand_r(&game.seed) % (range + 1));
+}
+
+void removeItem(Item item) {
+  // printf("[DEBUG] Remove item: %s\n", item.name);
+  for (int i = 0; i < ITEMCOUNT; i++) {
+    if (strcmp(items[i].name, item.name) == 0) {
+      printf("%s is no longer available.\n", item.name);
+      items[i] = dummyItem;
+      break;
+    }
+  }
+  return;
 }
 
 Item getItem(char id[]) {
@@ -18,7 +31,7 @@ Item getItem(char id[]) {
 }
 
 int hasItem(Item item) {
-  for (int i = 0; i < 3; i++) {
+  for (int i = 0; i < ITEMLIMIT; i++) {
     Item pItem = player.items[i];
     if (strcmp(pItem.id, item.id) == 0) return 0;
   }
@@ -27,9 +40,11 @@ int hasItem(Item item) {
 
 int checkItem(Item item) {
   if (item.roll == 0) {
+    // Check against dice roll
     int roll = rd(5);
-    if (roll > 3) return 0;
+    if (roll > 2) return 0;
   } else {
+    // Check against player stat
     if (player.stats[item.roll - 1] >= 1) return 0;
   }
   return 1;
@@ -50,7 +65,7 @@ void genItems() {
   }
   printf("\nYour items:\n");
   int i = 0;
-  while (i < 3) {
+  while (i < ITEMLIMIT) {
     Item item = genItem(len);
     if (hasItem(item) == 0) continue;
     player.items[i] = item;
@@ -61,7 +76,7 @@ void genItems() {
 }
 
 void genStats() {
-  for (int i = 0; i < 3; i++) {
+  for (int i = 0; i < STATLIMIT; i++) {
     int stat = rd(1);
     player.stats[i] = stat;
   }
@@ -72,7 +87,7 @@ void genStats() {
   return;
 }
 
-void initialize() {
+void initItems() {
   genItems();
   genStats();
   return;

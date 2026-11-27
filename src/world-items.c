@@ -1,11 +1,14 @@
-#include "game.h"
+#include "item.h"
 
-int ITEMCOUNT = 32;
+Item dummyItem = { "", "", 0 };
 
-Item items[] = {
+Item stats[STATCOUNT] = {
   { "str", "Strength", 1 },
   { "int", "Intelligence", 2 },
   { "dex", "Dexterity", 3 },
+};
+
+Item items[ITEMCOUNT] = {
   { "screw", "Screwdriver", 0 },
   { "lockpick", "Lock pick", 0 },
   { "rope", "Rope", 0 },

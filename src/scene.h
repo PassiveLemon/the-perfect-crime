@@ -1,11 +1,13 @@
-#include "game.h"
+#ifndef SCENE_H
+#define SCENE_H
 
 typedef struct Option {
   int direction; // Whether the option shows on enter (0) or exit (1)
   char item[32]; // Item (id) that unlocks the option
   char title[32]; // Displayed title of the option
   char destination[16]; // The scene the option leads to
-  char dialogue[256]; // Describes what the option ends up doing
+  char dialogue[256]; // Describes what happens when the option succeeds
+  char failDialogue[256]; // Describes what happens when the option fails
 } Option;
 
 typedef struct Scene {
@@ -15,8 +17,13 @@ typedef struct Scene {
   Option options[8]; // The possible play options for the scene
 } Scene;
 
-extern Scene scenes[];
-extern int SCENECOUNT;
+#define SCENECOUNT 8 // The number of scenes
+#define SCENEOPTIONCOUNT 8 // The number of possible scene options
 
-extern void stage();
+extern Scene scenes[];
+extern Option dummyOption;
+
+extern void openScene(char id[]);
+
+#endif
 
