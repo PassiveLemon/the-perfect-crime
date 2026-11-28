@@ -44,7 +44,7 @@
           text = ''
             ${rootCheck}
             mkdir -p ./out/
-            gcc ./src/main.c -o ./out/main
+            gcc -o ./out/main ./src/*
           '';
         };
         run = pkgs.writeShellApplication {
