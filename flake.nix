@@ -48,7 +48,7 @@
           '';
         };
         run = pkgs.writeShellApplication {
-          name = "compile";
+          name = "run";
           runtimeInputs = targetPkgsDefault;
           text = ''
             ${rootCheck}

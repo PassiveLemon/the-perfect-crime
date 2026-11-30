@@ -37,7 +37,7 @@ int main() {
     }
   };
   header(victoryArt, 0);
-  header(victory, 5);
+  header(victory, 0);
   return 0;
 }
 
