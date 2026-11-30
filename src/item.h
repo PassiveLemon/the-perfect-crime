@@ -4,22 +4,24 @@
 typedef struct Item {
   char id[32]; // Short name for internal use
   char name[32]; // Displayed name of the item
-  int roll; // Whether to check against roll (0) or stats (1-3)
+  int roll; // Whether to check against roll (0) or stats (1+)
 } Item;
 
 #define ITEMCOUNT 32
+#define ITEMLIMIT 4
+
 #define STATCOUNT 3
+#define STATLIMIT 4
 
 extern Item items[];
-extern Item stats[];
 extern Item dummyItem;
 
-extern void removeItem(Item item);
 extern Item getItem(char id[]);
 extern int hasItem(Item item);
 extern int checkItem(Item item);
 
 extern void initItems();
+extern void removeItem(Item item);
 
 #endif
 

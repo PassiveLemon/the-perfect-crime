@@ -2,9 +2,5 @@
 
 # todo:
 - UART
-- Dialogues and descriptions
-- Show the options item or stat
-- Text timings, pauses, etc
-- Turn stats into "items" to reuse logic
-- Instead of dummy options, maybe a field for its enable state?
+- Instead of dummy options, use a field for its enable state, that way the user can backtrack without losing options. -1 fail, 0 untried, 1 success
 
