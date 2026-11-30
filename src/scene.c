@@ -30,7 +30,7 @@ void chooseOption(Scene scene, Option validOptions[], int len) {
     // Does the option need to check an item?
     int result, itemCheck = 0;
     Item item = getItem(option.item);
-    if (strcmp(option.item, "") != 0) {
+    if ((strcmp(option.item, "") != 0) && (item.roll != 0)) {
       // printf("[DEBUG] Option item: %s\n", item.name);
       itemCheck = 1;
       result = checkItem(item);

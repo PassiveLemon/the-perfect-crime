@@ -60,8 +60,3 @@ void showPlayer() {
   sleep(3);
 }
 
-
-void showItemCheck() {
-  
-}
-
