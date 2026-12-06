@@ -5,13 +5,13 @@
 #include "item.h"
 #include "uart.h"
 
-int stringToInt(char *str) {
+static int stringToInt(char *str) {
   int result = 0;
   int i = 0;
   while (str[i] != '\0') {
-	if ((str[i] < '0') || (str[i] > '9')) return -1;
-	result = result * 10 + (str[i] - '0');
-	i++;
+    if ((str[i] < '0') || (str[i] > '9')) return -1; // If the character is not a digit
+    result = result * 10 + (str[i] - '0'); // Calculate the integer
+    i++;
   }
   return result;
 }
@@ -24,10 +24,11 @@ int prompt(char prompt[], char text[], int max, int time) {
   send(text);
   receive(input, sizeof(input));
   op = stringToInt(input);
-  while (op > max) {
-	send("\r\nInvalid option. Try again: ");
-	receive(input, sizeof(input));
-	op = stringToInt(input);
+  // If op is not between 0 and the max, then reprompt
+  while (op > max || op < 0) {
+    send("\r\nInvalid option. Try again: ");
+    receive(input, sizeof(input));
+    op = stringToInt(input);
   }
   sleepMS(time);
   return op;
@@ -71,7 +72,6 @@ void showScene(Scene *scene) {
 }
 
 void showOptions(Option *validOptions[], int len) {
-  // if (len == 0) printf("[DEBUG] No options left for %s\n", scene.title);
   for (int i = 0; i < len; i++) {
     Option *option = validOptions[i];
     Item *item = getItem(option->item);

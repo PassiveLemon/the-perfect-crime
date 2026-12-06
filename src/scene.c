@@ -6,9 +6,11 @@
 #include "ui.h"
 
 // Remove an option from the scene
-void removeOption(Scene *scene, Option *option) {
+static void removeOption(Scene *scene, Option *option) {
+  // Find the scene
   for (int i = 0; i < SCENECOUNT; i++) {
     if (strcmp(scenes[i].id, scene->id) != 0) continue;
+    // Find and remove the option
     for (int j = 0; j < SCENEOPTIONCOUNT; j++) {
       if ((strcmp(scenes[i].options[j].item, option->item) == 0) && (strcmp(scenes[i].options[j].title, option->title) == 0)) {
         scenes[i].options[j] = dummyOption;
@@ -20,14 +22,14 @@ void removeOption(Scene *scene, Option *option) {
   return;
 }
 
-void chooseOption(Scene *scene, Option *validOptions[], int len) {
+static void chooseOption(Scene *scene, Option *validOptions[], int len) {
   if (len > 1) {
-    int op = prompt("", "Choose your next move: ", len, 0);
+    int op = prompt("", "Choose your next move: ", len, 1000);
     Option *option = validOptions[op];
-    // Does the option need to check an item?
     int result = 0;
     int itemCheck = 0;
     Item *item = getItem(option->item);
+    // If the option needs to check an item, set flags
     if ((strcmp(option->item, "") != 0) && (item->roll != 0)) {
       itemCheck = 1;
       result = checkItem(item);
@@ -40,6 +42,7 @@ void chooseOption(Scene *scene, Option *validOptions[], int len) {
       header(option->failDialogue, 5000);
       removeOption(scene, option);
       dialogue("This option is no longer available.", 1000);
+      // Remove the item if it was required
       if ((itemCheck == 1) && (item->roll == 0)) {
         removeItem(item);
         dialogue("This item is no longer available.", 1000);
@@ -56,7 +59,7 @@ void chooseOption(Scene *scene, Option *validOptions[], int len) {
   return;
 }
 
-void getOptions(Scene *scene) {
+static void getOptions(Scene *scene) {
   Option *validOptions[SCENEOPTIONCOUNT] = { };
   int len = 0;
   for (int i = 0; i < SCENEOPTIONCOUNT; i++) {

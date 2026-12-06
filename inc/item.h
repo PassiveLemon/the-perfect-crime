@@ -15,14 +15,11 @@ typedef struct Item {
 
 extern Item items[];
 
+extern void initPlayer(void);
 extern Item *getItem(char id[]);
 extern int hasItem(Item *item);
 extern int checkItem(Item *item);
-
-extern void initPlayer();
 extern void removeItem(Item *item);
-
-extern int rd(int min, int max); // REMOVE
 
 #endif
 

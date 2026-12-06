@@ -1,4 +1,4 @@
-char welcome[64] = "Welcome to the perfect crime";
+char welcome[64] = "Welcome to The Perfect Crime";
 
 char intro[512] = "You have your eyes set on one target: The grand diamond. With a value over $200,000,000, you would be stupid not to want it. But you are not in it for the money, you are in it for the glory. You simply MUST have it, and so you will, on your adventure to commit...";
 
