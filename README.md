@@ -1,9 +1,4 @@
 # the perfect crime
 
-If using Nix, run `nix run .#run` to test locally. Otherwise, all source files are contained in `src/`.
-
-# todo:
-- UART
-- Instead of dummy options, use a field for its enable state, that way the user can backtrack without losing options. -1 fail, 0 untried, 1 success
-- When embedded, generate seed value using a hardware register in assembly
+To run in the STM32 IDE, simply download the repository, import it, connect to the MCU, and then hit the green run button. Make sure you are connecting over UART before running.
 

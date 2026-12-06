@@ -1,52 +1,70 @@
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
 
 #include "main.h"
 #include "item.h"
+#include "uart.h"
 
-int rd(int min, int max) {
-  return min + (rand_r(&game.seed) % (max - min + 1));
+RNG_HandleTypeDef hrng;
+uint32_t seed;
+
+//int rd(int min, int max) {
+//  return min + (rand_r(&game.seed) % (max - min + 1));
+//}
+
+__attribute__ ((naked)) int rd(int min, int max) {
+  HAL_RNG_GenerateRandomNumber(&hrng, &seed);
+  asm volatile(
+    "\n\t"
+	"\n\t"
+	"\n\t"
+  );
+  return seed;
 }
 
-Item getItem(char id[]) {
-  Item item;
-  for (int i = 0; i < ITEMCOUNT; i++) {
-    item = items[i];
-    if (strcmp(item.id, id) == 0) break;
+int rd(int min, int max) {
+  HAL_RNG_GenerateRandomNumber(&hrng, &seed);
+  return seed;
+}
+
+Item *getItem(char id[]) {
+  for (int i = 0; i < (STATCOUNT + ITEMCOUNT); i++) {
+    if (strcmp(items[i].id, id) == 0) {
+	  return &items[i];
+    }
   }
-  return item;
+  return NULL;
 }
 
 // Returns 0 if the player has the item. 1 if not
-int hasItem(Item item) {
+int hasItem(Item *item) {
   for (int i = 0; i < ITEMLIMIT; i++) {
-    Item pItem = player.items[i];
-    if (strcmp(pItem.id, item.id) == 0) return 0;
+    Item *pItem = player.items[i];
+    if (pItem == NULL) continue;
+    if (strcmp(pItem->id, item->id) == 0) return 0;
   }
   return 1;
 }
 
 // Returns 0 if the check was successful. 1 if not
-int checkItem(Item item) {
+int checkItem(Item *item) {
   int result;
-  if (item.roll != 0) {
+  if (item->roll == 0) {
     // Check against dice roll
-    result = rd(1, 5);
+    result = rd(0, 5);
   } else {
     // Check against player stat
-    result = rd(0, player.stats[item.roll - 1]);
+    result = rd(0, player.stats[item->roll - 1]);
   }
   if (result >= game.difficulty) return 0;
   return 1;
 }
 
 void genItems() {
-  int len = ITEMCOUNT - STATCOUNT;
   // Randomly generate unique items until ITEMLIMIT is reached
   for (int i = 0; i < ITEMLIMIT;) {
-    int num = rd(STATCOUNT, len);
-    Item item = items[num];
+    int num = rd(STATCOUNT, STATCOUNT + ITEMCOUNT - 1);
+    Item *item = &items[num];
     if (hasItem(item) == 0) continue;
     player.items[i] = item;
     i++;
@@ -62,18 +80,19 @@ void genStats() {
   return;
 }
 
-void initItems() {
+void initPlayer() {
+  hrng.Instance = RNG;
+  if (HAL_RNG_Init(&hrng) != HAL_OK) Error_Handler();
   genItems();
   genStats();
   return;
 }
 
 // Remove an item from the player
-void removeItem(Item item) {
-  // printf("[DEBUG] Remove item: %s\n", item.name);
+void removeItem(Item *item) {
   for (int i = STATCOUNT; i < ITEMCOUNT; i++) {
-    if (strcmp(items[i].name, item.name) == 0) {
-      items[i] = dummyItem;
+    if (strcmp(items[i].name, item->name) == 0) {
+    	player.items[i] = NULL;
       break;
     }
   }

@@ -9,13 +9,13 @@ Scene scenes[SCENECOUNT] = {
     "You find yourself just outside the museum. It sits alone atop a small hill, a short and sturdy structure with some fancy visual workings, but not too heavily protected from what you could glean. The diamond showcase is current closed to the public.",
     {
       // Closer
+	  { 0, "str", "Lift off the sewer cover", "sewers",
+		"You grip the edges of the sewer cover and slowly lift it out of place. You climb down the rungs and replace the cover behind you.",
+		"You struggle to lift the heavy cover, losing your grip. It falls onto your hands, leaving you trapped beneath it.",
+	  },
       { 0, "crowbar", "Pry off the sewer cover", "sewers",
         "You wedge your crowbar underneath the sewer cover and carefully pry it loose. You climb down the rungs and replace the cover behind you.",
         "Your crowbar slips out of place, sending the heavy sewer cover crashing down onto you. You are killed instantly.",
-      },
-      { 0, "str", "Lift off the sewer cover", "sewers",
-        "You grip the edges of the sewer cover and slowly lift it out of place. You climb down the rungs and replace the cover behind you.",
-        "You struggle to lift the heavy cover, losing your grip. It falls onto your hands, leaving you trapped beneath it.",
       },
       { 0, "ladder", "Climb the wall to the roof", "roof",
         "You carefully position your ladder against the wall, climb up, and pull yourself over the edge of the roof.",
