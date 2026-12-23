@@ -18,14 +18,10 @@
       lib = pkgs.lib;
 
       targetPkgsDefault = with pkgs; [
-        gcc gdb platformio-core stlink
-      ];
-      multiPkgsdefault = with pkgs; [
-        udev
+        gcc gdb bear
       ];
 
       rootCheck = "test -e ./flake.nix || (echo 'Run from root of repository' ; exit 1)";
-      stm-port = "--port /dev/serial/by-id/usb-STMicroelectronics_STM32_STLink_0672FF555185754867130940-if02";
     in
     {
       devShells = {
@@ -33,7 +29,6 @@
         c = (pkgs.buildFHSEnv {
           name = "c-dev";
           targetPkgs = pkgs: targetPkgsDefault;
-          multiPkgs = pkgs: multiPkgsdefault;
         }).env;
       };
       packages = {
@@ -44,7 +39,7 @@
           text = ''
             ${rootCheck}
             mkdir -p ./out/
-            gcc -o ./out/main ./src/*
+            bear -- gcc -o ./out/main -I./inc/ ./src/*.c
           '';
         };
         run = pkgs.writeShellApplication {
@@ -54,15 +49,6 @@
             ${rootCheck}
             ${lib.getExe self'.packages.compile}
             ./out/main
-          '';
-        };
-        upload = pkgs.writeShellApplication {
-          name = "upload";
-          runtimeInputs = targetPkgsDefault;
-          text = ''
-            ${rootCheck}
-            ${lib.getExe self'.packages.compile}
-            platformio run ${stm-port}
           '';
         };
       };

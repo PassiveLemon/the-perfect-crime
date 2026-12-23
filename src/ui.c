@@ -30,20 +30,21 @@ void dialogue(char text[], int time, ...) {
   sleep(time);
 }
 
-void showScene(Scene scene) {
-  printf("\n%s\n", scene.title);
+void showScene(Scene *scene) {
+  printf("\n%s\n", scene->title);
   sleep(2);
-  printf("\n%s\n\n", scene.description);
+  printf("\n%s\n\n", scene->description);
   sleep(5);
   return;
 }
 
-void showOptions(Option validOptions[], int len) {
-  // if (len == 0) printf("[DEBUG] No options left for %s\n", scene.title);
+void showOptions(Option *validOptions[], int len) {
   for (int i = 0; i < len; i++) {
-    Option option = validOptions[i];
-    Item item = getItem(option.item);
-    printf("%d: %s (%s)\n", i, option.title, item.name);
+    Option *option = validOptions[i];
+    Item *item = getItem(option->item);
+    printf("%d: %s ", i, option->title);
+    if (item == NULL) printf("\n");
+    else printf("(%s)\n", item->name);
   }
   return;
 }
@@ -51,7 +52,7 @@ void showOptions(Option validOptions[], int len) {
 void showPlayer() {
   printf("\nYour items:\n");
   for (int i = 0; i < ITEMLIMIT; i++) {
-    dialogue(player.items[i].name, 0);
+    dialogue(player.items[i]->name, 0);
   }
   printf("\nYour stats:\n");
   printf("Strength: %d\n", player.stats[0]);

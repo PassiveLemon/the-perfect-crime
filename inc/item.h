@@ -7,21 +7,19 @@ typedef struct Item {
   int roll; // Whether to check against roll (0) or stats (1+)
 } Item;
 
-#define ITEMCOUNT 32
+#define ITEMCOUNT 8
 #define ITEMLIMIT 4
 
 #define STATCOUNT 3
 #define STATLIMIT 4
 
 extern Item items[];
-extern Item dummyItem;
 
-extern Item getItem(char id[]);
-extern int hasItem(Item item);
-extern int checkItem(Item item);
-
-extern void initItems();
-extern void removeItem(Item item);
+extern void initPlayer(void);
+extern Item *getItem(char id[]);
+extern int hasItem(Item *item);
+extern int checkItem(Item *item);
+extern void removeItem(Item *item);
 
 #endif
 

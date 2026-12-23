@@ -1,7 +1,5 @@
 #include "item.h"
 
-Item dummyItem = { "", "", 0 };
-
 Item items[STATCOUNT+ITEMCOUNT] = {
   // Stats as "items" to reuse logic
   { "str", "Strength", 1 },

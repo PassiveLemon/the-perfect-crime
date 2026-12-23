@@ -5,7 +5,7 @@
 
 typedef struct Player {
   int stats[STATCOUNT];
-  Item items[ITEMLIMIT];
+  Item *items[ITEMLIMIT];
 } Player;
 
 typedef struct Game {
